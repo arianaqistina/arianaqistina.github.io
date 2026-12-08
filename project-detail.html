@@ -1,1 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Project Details | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
 
+  <!-- Top Bar -->
+  <header class="navbar">
+    <div class="logo">&lt;Ariana /&gt;</div>
+    <nav>
+      <a href="index.html#projects" class="btn-nav">&larr; Back to Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container project-detail-page">
+    <!-- Project Header -->
+    <section class="project-detail-hero">
+      <span id="projCategory" class="project-category">Loading...</span>
+      <h1 id="projTitle">Project Title</h1>
+      <p id="projSubtitle" class="subtitle"></p>
+
+      <div id="projTags" class="project-tech" style="margin-bottom: 2rem;"></div>
+
+      <div class="hero-actions">
+        <a id="projGithub" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">GitHub Repository &#8599;</a>
+        <a id="projDemo" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">Live Demo / Slides &#8599;</a>
+      </div>
+    </section>
+
+    <!-- Main Cover Screenshot -->
+    <section class="detail-media-box">
+      <img id="projCover" src="" alt="Project Cover Preview">
+    </section>
+
+    <!-- Project Breakdown Cards -->
+    <section class="bento-section" style="margin-top: 3rem;">
+      <div class="bento-card span-2">
+        <h3>Overview &amp; System Architecture</h3>
+        <p id="projOverview" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
+        <ul id="projHighlights" class="modal-list" style="margin-bottom: 0;"></ul>
+      </div>
+
+      <div class="bento-card highlight-card">
+        <h3>Project Info</h3>
+        <p style="margin-bottom: 0.75rem;"><strong>Role:</strong> <span id="projRole"></span></p>
+        <p style="margin-bottom: 0.75rem;"><strong>Timeline:</strong> <span id="projTimeline"></span></p>
+        <p><strong>Tools:</strong> <span id="projTools"></span></p>
+      </div>
+    </section>
+
+    <!-- Gallery / Secondary Screenshots -->
+    <section class="projects-section">
+      <div class="section-header">
+        <h2>Gallery &amp; <span class="gradient-text">Snapshots</span></h2>
+        <p>Additional diagrams, outputs, or code screenshots.</p>
+      </div>
+
+      <div id="projGallery" class="projects-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Designed &amp; Built by Ariana &bull; 2026</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- EDIT MAKLUMAT SEMUA PROJEK ANDA DI SINI                   -->
+  <!-- ========================================================= -->
+  <script>
+    const projects = {
+      'covid-pipeline': {
+        category: 'Data Engineering',
+        title: 'COVID-19 Data Pipeline Analysis',
+        subtitle: 'An end-to-end case study analyzing daily automated CSV ingestion workflows, active case metrics, ICU capacities, and vaccination tracking via GitHub.',
+        tags: ['GitHub Workflows', 'CSV Data', 'System Architecture'],
+        githubLink: 'https://github.com', // Tukar ke link repo sebenar
+        demoLink: '#',                     // Tukar ke link slide/demo (atau letak '' untuk sembunyi butang)
+        coverImage: 'https://placehold.co/1100x600/12121a/00f2fe?text=COVID-19+Data+Pipeline+Diagram',
+        overview: 'Examined how daily epidemiological datasets are ingested, validated, and structured for public reporting without manual intervention.',
+        highlights: [
+          'Mapped automated CSV ingestion workflows from raw regional reporting to GitHub repositories.',
+          'Defined README schema metrics for active cases, ICU bed utilization, and vaccination tiers.',
+          'Created end-to-end data flow diagrams illustrating latency and validation steps.'
+        ],
+        role: 'Data Analyst & Researcher',
+        timeline: '2026',
+        tools: 'GitHub, CSV, Flow Diagrams',
+        gallery: [
+          'https://placehold.co/600x380/12121a/8b5cf6?text=Workflow+Diagram',
+          'https://placehold.co/600x380/12121a/00f2fe?text=Dataset+Metrics'
+        ]
+      },
+
+      'nand-circuit': {
+        category: 'Hardware & Logic',
+        title: 'NAND-Only Sequential Circuit Simulator',
+        subtitle: 'Designed and simulated optimized combinational and sequential logic circuits using Karnaugh maps, De Morgan’s laws, and flip-flop timing waveforms.',
+        tags: ['Boolean Algebra', 'Deeds Simulator', 'Digital Design'],
+        githubLink: 'https://github.com',
+        demoLink: '',
+        coverImage: 'https://placehold.co/1100x600/12121a/00f2fe?text=NAND-Only+Circuit+Schematic',
+        overview: 'Converted multi-gate combinational and sequential logic designs into universal NAND-only architectures to minimize gate propagation delay and hardware cost.',
+        highlights: [
+          'Simplified truth tables using 4-variable Karnaugh maps and Boolean algebra theorems.',
+          'Applied De Morgan’s laws and bubble-pushing techniques for universal NAND conversion.',
+          'Verified synchronous flip-flop state transitions and clock timing waveforms in Deeds.'
+        ],
+        role: 'Digital Logic Designer',
+        timeline: '2026',
+        tools: 'Deeds Simulator, Karnaugh Maps',
+        gallery: [
+          'https://placehold.co/600x380/12121a/8b5cf6?text=Timing+Waveform',
+          'https://placehold.co/600x380/12121a/00f2fe?text=K-Map+Simplification'
+        ]
+      },
+
+      'cpp-cli': {
+        category: 'Software Development',
+        title: 'Structured CLI Management System',
+        subtitle: 'A modular C++ console application utilizing custom data structures, pointer-based string manipulation, and file I/O for efficient record tracking.',
+        tags: ['C++', 'Algorithms', 'Modular Design'],
+        githubLink: 'https://github.com',
+        demoLink: '',
+        coverImage: 'https://placehold.co/1100x600/12121a/00f2fe?text=C%2B%2B+CLI+Console+Output',
+        overview: 'Built a fast, memory-safe command-line application in C++ designed to handle structured record storage, input validation, and batch reporting.',
+        highlights: [
+          'Implemented modular user-defined functions with clean separation of concerns.',
+          'Handled C-string manipulation and input stream validation loops.',
+          'Designed persistent file read/write operations for structured data retrieval.'
+        ],
+        role: 'C++ Developer',
+        timeline: '2026',
+        tools: 'C++, Dev-C++ / GCC',
+        gallery: [
+          'https://placehold.co/600x380/12121a/8b5cf6?text=Menu+Interface',
+          'https://placehold.co/600x380/12121a/00f2fe?text=Report+Output'
+        ]
+      },
+
+      'midi-synth': {
+        category: 'Creative Tech',
+        title: 'MIDI Synth & Scale Explorer',
+        subtitle: 'Digital audio workstation setups and melodic scale arrangements combining MIDI hardware controllers with browser-based DAW workflows.',
+        tags: ['MIDI', 'BandLab', 'Music Theory'],
+        githubLink: 'https://bandlab.com',
+        demoLink: '',
+        coverImage: 'https://placehold.co/1100x600/12121a/00f2fe?text=BandLab+MIDI+Arrangement',
+        overview: 'An exploration of digital audio synthesis, mapping physical MIDI keyboard controllers to virtual instruments and analyzing modal scales for solo composition.',
+        highlights: [
+          'Configured sustain pedal CC messages and velocity curves within BandLab.',
+          'Analyzed intervals across Minor, Major, and Pentatonic scales for melodic phrasing.',
+          'Layered multi-track synth patches with rhythmic percussion loops.'
+        ],
+        role: 'Producer & Keyboardist',
+        timeline: '2026',
+        tools: 'MIDI Controller, BandLab DAW',
+        gallery: [
+          'https://placehold.co/600x380/12121a/8b5cf6?text=Synth+Patch+Setup',
+          'https://placehold.co/600x380/12121a/00f2fe?text=Scale+Progression'
+        ]
+      }
+    };
+
+    // Baca parameter ?id=... dari URL
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get('id');
+    const data = projects[projectId];
+
+    if (data) {
+      document.title = `${data.title} | Portfolio`;
+      document.getElementById('projCategory').textContent = data.category;
+      document.getElementById('projTitle').textContent = data.title;
+      document.getElementById('projSubtitle').textContent = data.subtitle;
+      document.getElementById('projOverview').textContent = data.overview;
+      document.getElementById('projRole').textContent = data.role;
+      document.getElementById('projTimeline').textContent = data.timeline;
+      document.getElementById('projTools').textContent = data.tools;
+
+      // Gambar utama
+      const cover = document.getElementById('projCover');
+      cover.src = data.coverImage;
+      cover.alt = data.title;
+
+      // Tags
+      document.getElementById('projTags').innerHTML = data.tags
+        .map(tag => `<span>${tag}</span>`)
+        .join('');
+
+      // Highlights
+      document.getElementById('projHighlights').innerHTML = data.highlights
+        .map(item => `<li>${item}</li>`)
+        .join('');
+
+      // Butang Link
+      const ghBtn = document.getElementById('projGithub');
+      if (data.githubLink) {
+        ghBtn.href = data.githubLink;
+      } else {
+        ghBtn.style.display = 'none';
+      }
+
+      const demoBtn = document.getElementById('projDemo');
+      if (data.demoLink) {
+        demoBtn.href = data.demoLink;
+      } else {
+        demoBtn.style.display = 'none';
+      }
+
+      // Gallery
+      document.getElementById('projGallery').innerHTML = data.gallery
+        .map((imgSrc, i) => `
+          <div class="project-media">
+            <img src="${imgSrc}" alt="${data.title} screenshot ${i + 1}">
+          </div>
+        `)
+        .join('');
+    } else {
+      // Jika URL dibuka tanpa ?id= yang sah
+      document.getElementById('projCategory').textContent = '404';
+      document.getElementById('projTitle').textContent = 'Project Not Found';
+      document.getElementById('projSubtitle').textContent = 'Please return to the portfolio page and select a valid project card.';
+      document.querySelector('.hero-actions').style.display = 'none';
+      document.querySelector('.detail-media-box').style.display = 'none';
+      document.querySelector('.bento-section').style.display = 'none';
+      document.querySelector('.projects-section').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
