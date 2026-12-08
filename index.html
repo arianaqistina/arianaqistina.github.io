@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | Developer & Creator</title>
   <link rel="stylesheet" href="style.css">
-  <!-- Google Fonts for a clean, tech-inspired look -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -13,8 +12,9 @@
   <div class="bg-glow glow-1"></div>
   <div class="bg-glow glow-2"></div>
 
+  <!-- Navigation -->
   <header class="navbar">
-    <div class="logo">&lt;Ariana Qistina Binti Azim Shaharan /&gt;</div>
+    <div class="logo">&lt;Ariana /&gt;</div>
     <nav>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
@@ -25,27 +25,28 @@
   <main class="container">
     <!-- Hero Section -->
     <section id="about" class="hero">
-      <div class="badge">● Available for collaborations & projects</div>
-      <h1>Building <span class="gradient-text">logical systems</span> & creative digital experiences.</h1>
+      <div class="badge">&#9679; Available for collaborations &amp; projects</div>
+      <h1>Building <span class="gradient-text">logical systems</span> &amp; creative digital experiences.</h1>
       <p class="subtitle">
         Computer Science undergraduate passionate about software development, digital logic design, data pipelines, and music production.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn-primary">Explore My Work</a>
-        <a href="https://github.com" target="_blank" class="btn-secondary">GitHub Profile ↗</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Profile &#8599;</a>
       </div>
     </section>
 
     <!-- Bento Grid: Skills & Quick Stats -->
     <section class="bento-section">
       <div class="bento-card span-2">
-        <h3>Tech Stack & Core Focus</h3>
+        <h3>Tech Stack &amp; Core Focus</h3>
         <div class="tags">
           <span class="tag">C++</span>
-          <span class="tag">HTML5 & CSS3</span>
-          <span class="tag">Digital Logic & Circuits</span>
+          <span class="tag">HTML5 &amp; CSS3</span>
+          <span class="tag">Digital Logic &amp; Circuits</span>
           <span class="tag">Data Pipelines</span>
-          <span class="tag">Git & GitHub</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">MIDI &amp; Audio Synth</span>
         </div>
       </div>
       <div class="bento-card highlight-card">
@@ -58,15 +59,15 @@
     <section id="projects" class="projects-section">
       <div class="section-header">
         <h2>Featured <span class="gradient-text">Projects</span></h2>
-        <p>A selection of academic, technical, and creative builds.</p>
+        <p>Click any project card to view full architecture, screenshots, and details.</p>
       </div>
 
       <div class="projects-grid">
         <!-- Project 1 -->
-        <article class="project-card">
+        <article class="project-card" onclick="openProjectModal('covid-pipeline')">
           <div class="project-top">
             <span class="project-category">Data Engineering</span>
-            <a href="#" class="project-link" aria-label="View Project">↗</a>
+            <span class="project-link" aria-label="View Details">&#8599;</span>
           </div>
           <h3>COVID-19 Data Pipeline Analysis</h3>
           <p>An end-to-end case study analyzing daily automated CSV ingestion workflows, active case metrics, ICU capacities, and vaccination tracking via GitHub.</p>
@@ -78,10 +79,10 @@
         </article>
 
         <!-- Project 2 -->
-        <article class="project-card">
+        <article class="project-card" onclick="openProjectModal('nand-circuit')">
           <div class="project-top">
-            <span class="project-category">Hardware & Logic</span>
-            <a href="#" class="project-link" aria-label="View Project">↗</a>
+            <span class="project-category">Hardware &amp; Logic</span>
+            <span class="project-link" aria-label="View Details">&#8599;</span>
           </div>
           <h3>NAND-Only Sequential Circuit Simulator</h3>
           <p>Designed and simulated optimized combinational and sequential logic circuits using Karnaugh maps, De Morgan’s laws, and flip-flop timing waveforms.</p>
@@ -93,10 +94,10 @@
         </article>
 
         <!-- Project 3 -->
-        <article class="project-card">
+        <article class="project-card" onclick="openProjectModal('cpp-cli')">
           <div class="project-top">
             <span class="project-category">Software Development</span>
-            <a href="#" class="project-link" aria-label="View Project">↗</a>
+            <span class="project-link" aria-label="View Details">&#8599;</span>
           </div>
           <h3>Structured CLI Management System</h3>
           <p>A modular C++ console application utilizing custom data structures, pointer-based string manipulation, and file I/O for efficient record tracking.</p>
@@ -108,12 +109,12 @@
         </article>
 
         <!-- Project 4 -->
-        <article class="project-card">
+        <article class="project-card" onclick="openProjectModal('midi-synth')">
           <div class="project-top">
             <span class="project-category">Creative Tech</span>
-            <a href="#" class="project-link" aria-label="View Project">↗</a>
+            <span class="project-link" aria-label="View Details">&#8599;</span>
           </div>
-          <h3>MIDI Synth & Scale Explorer</h3>
+          <h3>MIDI Synth &amp; Scale Explorer</h3>
           <p>Digital audio workstation setups and melodic scale arrangements combining MIDI hardware controllers with browser-based DAW workflows.</p>
           <div class="project-tech">
             <span>MIDI</span>
@@ -135,7 +136,134 @@
   </main>
 
   <footer>
-    <p>Designed & Built by Ariana &bull; 2026</p>
+    <p>Designed &amp; Built by Ariana &bull; 2026</p>
   </footer>
+
+  <!-- Project Details Modal Popup -->
+  <div id="projectModal" class="modal-overlay" onclick="closeModalOnOutsideClick(event)">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="closeProjectModal()" aria-label="Close modal">&times;</button>
+
+      <span id="modalCategory" class="project-category">Category</span>
+      <h2 id="modalTitle">Project Title</h2>
+
+      <!-- Optional Project Image (shown automatically when `image` path is set in projectData) -->
+      <div id="modalImageContainer" class="project-media" style="display: none;">
+        <img id="modalImage" src="" alt="Project Screenshot">
+      </div>
+
+      <p id="modalDescription" class="modal-desc"></p>
+
+      <h4>Key Highlights &amp; Architecture</h4>
+      <ul id="modalHighlights" class="modal-list"></ul>
+
+      <div id="modalTech" class="project-tech" style="margin-bottom: 1.5rem;"></div>
+
+      <div class="modal-actions">
+        <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">View Source / Demo &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const projectData = {
+      'covid-pipeline': {
+        category: 'Data Engineering',
+        title: 'COVID-19 Data Pipeline Analysis',
+        image: '', // Example: 'images/pipeline-diagram.png'
+        description: 'A comprehensive system case study examining how public health epidemiological datasets are ingested, validated, and updated daily via automated GitHub repositories.',
+        highlights: [
+          'Mapped automated CSV ingestion workflows from raw reporting to public repositories.',
+          'Defined README schema metrics for active cases, ICU bed utilization, and vaccination tiers.',
+          'Created end-to-end data flow diagrams illustrating latency and error-handling bottlenecks.'
+        ],
+        tech: ['GitHub Workflows', 'CSV Data', 'System Architecture', 'Data Documentation'],
+        link: 'https://github.com'
+      },
+      'nand-circuit': {
+        category: 'Hardware & Logic',
+        title: 'NAND-Only Sequential Circuit Simulator',
+        image: '', // Example: 'images/nand-waveform.png'
+        description: 'Converted multi-gate combinational and sequential logic designs into universal NAND-only architectures to minimize hardware gate propagation delay and component cost.',
+        highlights: [
+          'Simplified truth tables using 4-variable Karnaugh maps and Boolean algebra theorems.',
+          'Applied De Morgan’s laws and bubble-pushing techniques for universal NAND conversion.',
+          'Verified synchronous flip-flop state transitions and clock timing waveforms in Deeds.'
+        ],
+        tech: ['Boolean Algebra', 'Deeds Simulator', 'Karnaugh Maps', 'Digital Logic'],
+        link: 'https://github.com'
+      },
+      'cpp-cli': {
+        category: 'Software Development',
+        title: 'Structured CLI Management System',
+        image: '', // Example: 'images/cpp-cli.png'
+        description: 'Built a fast, memory-safe command-line application in C++ designed to handle structured record storage, input validation, and batch reporting.',
+        highlights: [
+          'Implemented modular user-defined functions with clean separation of concerns.',
+          'Handled low-level C-string manipulation and input stream validation loops.',
+          'Designed persistent file read/write operations for structured data retrieval.'
+        ],
+        tech: ['C++', 'Algorithms', 'File I/O', 'Modular Design'],
+        link: 'https://github.com'
+      },
+      'midi-synth': {
+        category: 'Creative Tech',
+        title: 'MIDI Synth & Scale Explorer',
+        image: '', // Example: 'images/midi-setup.png'
+        description: 'An exploration of digital audio synthesis, mapping physical MIDI keyboard controllers to virtual instruments and analyzing modal scales for solo composition.',
+        highlights: [
+          'Configured sustain pedal CC messages and velocity curves within BandLab.',
+          'Analyzed intervals across Minor, Major, and Pentatonic scales for melodic phrasing.',
+          'Layered multi-track synth patches with rhythmic percussion loops.'
+        ],
+        tech: ['MIDI Hardware', 'BandLab DAW', 'Music Theory', 'Audio Synthesis'],
+        link: 'https://bandlab.com'
+      }
+    };
+
+    function openProjectModal(projectId) {
+      const data = projectData[projectId];
+      if (!data) return;
+
+      document.getElementById('modalCategory').textContent = data.category;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalDescription').textContent = data.description;
+      document.getElementById('modalGithubLink').href = data.link;
+
+      const imgContainer = document.getElementById('modalImageContainer');
+      const imgEl = document.getElementById('modalImage');
+      if (data.image) {
+        imgEl.src = data.image;
+        imgEl.alt = data.title + ' preview';
+        imgContainer.style.display = 'block';
+      } else {
+        imgContainer.style.display = 'none';
+      }
+
+      const highlightsList = document.getElementById('modalHighlights');
+      highlightsList.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+
+      const techContainer = document.getElementById('modalTech');
+      techContainer.innerHTML = data.tech.map(tag => `<span>${tag}</span>`).join('');
+
+      document.getElementById('projectModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeModalOnOutsideClick(event) {
+      if (event.target.id === 'projectModal') {
+        closeProjectModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+  </script>
 </body>
 </html>
