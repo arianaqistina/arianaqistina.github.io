@@ -43,14 +43,14 @@
     <!-- Project Breakdown Cards -->
     <section class="bento-section" style="margin-top: 3rem;">
       <div class="bento-card span-2">
-        <h3>Overview &amp; System Architecture</h3>
+        <h3>Overview &amp; Contents </h3>
         <p id="projOverview" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
         <ul id="projHighlights" class="modal-list" style="margin-bottom: 0;"></ul>
       </div>
 
       <div class="bento-card highlight-card">
         <h3>Project Info</h3>
-        <p style="margin-bottom: 0.75rem;"><strong>Role:</strong> <span id="projRole"></span></p>
+        <p style="margin-bottom: 0.75rem;"><strong>Section/Group:</strong> <span id="projRole"></span></p>
         <p style="margin-bottom: 0.75rem;"><strong>Timeline:</strong> <span id="projTimeline"></span></p>
         <p><strong>Tools:</strong> <span id="projTools"></span></p>
       </div>
@@ -60,7 +60,6 @@
     <section class="projects-section">
       <div class="section-header">
         <h2>Gallery &amp; <span class="gradient-text">Snapshots</span></h2>
-        <p>Additional diagrams, outputs, or code screenshots.</p>
       </div>
 
       <div id="projGallery" class="projects-grid"></div>
@@ -77,20 +76,22 @@
   <script>
     const projects = {
       'covid-pipeline': {
-        category: 'Assignment 1',
+        category: 'ASSIGNMENT 1',
         title: 'INDUSTRIAL TALK: High-Order Thinking and Cognitive Thinking Skills ',
-        subtitle: 'Dr Zahari Othman, Director, Centre for Teaching Thinking & Innovation (CenT-TI) gave an industry talk about Creative Thinking on 3 November 2026. This industrial talk has widened my understanding of critical thinking in a professional environment, especially in the field of data engineering. I learnt that critical thinking is not only about solving problems but also to analyse information, evaluate various perspectives, identify alternative solutions as well as make a well decision-making process.  ',
+        subtitle: 'This industrial talk has widened my understanding of critical thinking in a professional environment, especially in the field of data engineering. I learnt that critical thinking is not only about solving problems but also to analyse information, evaluate various perspectives, identify alternative solutions as well as make a well decision-making process.  ',
         tags: ['CreativeThinking', 'HOTS', 'ProblemSolving'],
         githubLink: 'https://github.com/arianaqistina/Industry-Talk---Creative-Thinking', // Tukar ke link repo sebenar
         demoLink: 'file:///C:/Users/HP/Downloads/PLAN%20B%20%20ASSIGNMENT%201%20(1).pdf',                     // Tukar ke link slide/demo (atau letak '' untuk sembunyi butang)
-        coverImage: 'https://placehold.co/1100x600/12121a/00f2fe?text=COVID-19+Data+Pipeline+Diagram',
-        overview: 'Examined how daily epidemiological datasets are ingested, validated, and structured for public reporting without manual intervention.',
+        coverImage: 'https://i.postimg.cc/VvptFfV1/Screenshot-2026-12-13-014123.png',
+        overview: 'We have been assigned to write an academic writing about the industry talk. In our writing we also include :',
         highlights: [
-          'Mapped automated CSV ingestion workflows from raw regional reporting to GitHub repositories.',
-          'Defined README schema metrics for active cases, ICU bed utilization, and vaccination tiers.',
-          'Created end-to-end data flow diagrams illustrating latency and validation steps.'
+          'The Speaker Experience as the Director of Center for Teaching Thinking & Innovation (CenT-TI)',
+          'Critical, Creative, Mathematical and Scientific Thinking',
+          'HIgher-Order Thinking Skills (HOTS) Explaination',
+          'Real-Life Application of HOTS',
+          'Group Reflection'
         ],
-        role: 'Data Analyst & Researcher',
+        role: 'Section 03 - Group 2',
         timeline: '2026',
         tools: 'GitHub, Canva',
         gallery: [
@@ -100,22 +101,24 @@
       },
 
       'nand-circuit': {
-        category: 'Hardware & Logic',
-        title: 'NAND-Only Sequential Circuit Simulator',
-        subtitle: 'Designed and simulated optimized combinational and sequential logic circuits using Karnaugh maps, De Morgan’s laws, and flip-flop timing waveforms.',
-        tags: ['Boolean Algebra', 'Deeds Simulator', 'Digital Design'],
+        category: 'ASSIGNMENT 2',
+        title: 'INDUSTRIAL TALK: Case Study in ORTECH',
+        subtitle: 'this sharing made me realise that having a proper project planning through realistic timeline ensure any projects can be completed properly.',
+        tags: ['Design Thinking', 'Problem Solving', 'Real-World Solution'],
         githubLink: 'https://github.com',
         demoLink: '',
-        coverImage: 'https://placehold.co/1100x600/12121a/00f2fe?text=NAND-Only+Circuit+Schematic',
-        overview: 'Converted multi-gate combinational and sequential logic designs into universal NAND-only architectures to minimize gate propagation delay and hardware cost.',
+        coverImage: 'https://i.postimg.cc/GhPGZy93/Screenshot-2026-12-13-014810.png',
+        overview: 'We have been assigned to write an academic writing about Case Study in ORTECH which had been presented by the Manager of Analytics Engineering in ORTECH, Encik Muhammad Haziq. In the writing, we also include:',
         highlights: [
-          'Simplified truth tables using 4-variable Karnaugh maps and Boolean algebra theorems.',
-          'Applied De Morgan’s laws and bubble-pushing techniques for universal NAND conversion.',
-          'Verified synchronous flip-flop state transitions and clock timing waveforms in Deeds.'
+          'The Speaker Experience',
+          'What ORTECH is.',
+          'Steps to handle a data engineering project',
+          'What Project Management is',
+          'Group Reflection'
         ],
-        role: 'Digital Logic Designer',
+        role: 'Section 03 - Group 2',
         timeline: '2026',
-        tools: 'Deeds Simulator, Karnaugh Maps',
+        tools: 'Github, Canva',
         gallery: [
           'https://placehold.co/600x380/12121a/8b5cf6?text=Timing+Waveform',
           'https://placehold.co/600x380/12121a/00f2fe?text=K-Map+Simplification'
@@ -123,8 +126,8 @@
       },
 
       'cpp-cli': {
-        category: 'Software Development',
-        title: 'Structured CLI Management System',
+        category: 'PROJECT',
+        title: 'PROJECT: Design Thinking',
         subtitle: 'A modular C++ console application utilizing custom data structures, pointer-based string manipulation, and file I/O for efficient record tracking.',
         tags: ['C++', 'Algorithms', 'Modular Design'],
         githubLink: 'https://github.com',
