@@ -120,6 +120,39 @@ body {
   max-width: 780px;
 }
 
+/* New: Homepage hero with profile photo */
+.hero-with-image {
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-image-container {
+  flex: 0 0 320px;
+  width: 320px;
+  height: 380px;
+  border-radius: 24px;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  box-shadow: 0 15px 50px rgba(0, 242, 254, 0.12);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 21px;
+  display: block;
+}
+
 .badge {
   display: inline-block;
   font-family: var(--font-mono);
@@ -398,6 +431,79 @@ body {
   font-size: 0.95rem;
 }
 
+/* --- About Me Page --- */
+.about-page {
+  padding-top: 2rem;
+}
+
+.about-hero {
+  padding: 4rem 0 2rem;
+  max-width: 800px;
+}
+
+.about-hero h1 {
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.about-section {
+  margin-bottom: 3rem;
+}
+
+.about-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+}
+
+.about-card h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+
+.about-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.about-card p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 1rem;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.about-grid .about-card {
+  height: 100%;
+}
+
+.about-item h3 {
+  margin-top: 0.75rem;
+}
+
+.about-item p {
+  margin-bottom: 0;
+}
+
+.about-back {
+  margin: 4rem 0 5rem;
+  text-align: center;
+}
+
 /* --- Contact Section --- */
 .contact-section {
   margin-bottom: 5rem;
@@ -435,8 +541,10 @@ footer {
 
 /* --- Responsive Design --- */
 @media (max-width: 768px) {
+
   .bento-section,
-  .projects-grid {
+  .projects-grid,
+  .about-grid {
     grid-template-columns: 1fr;
   }
 
@@ -444,7 +552,40 @@ footer {
     grid-column: span 1;
   }
 
-  .navbar nav a:not(.btn-nav) {
-    display: none;
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .navbar nav {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-with-image {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .profile-image-container {
+    width: min(100%, 300px);
+    height: 330px;
+    flex-basis: auto;
+    align-self: center;
+  }
+
+  .hero {
+    padding-top: 3rem;
+  }
+
+  .about-hero {
+    padding-top: 3rem;
+  }
+
+  .contact-box {
+    padding: 3rem 1.5rem;
   }
 }
