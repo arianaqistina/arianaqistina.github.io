@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,6 +20,7 @@
       <a href="aboutme.html">About me</a>
       <a href="#projects">Projects</a>
       <a href="#contact" class="btn-nav">Say Hello</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
     </nav>
   </header>
 
@@ -150,5 +152,33 @@
   <footer>
     <p>Designed &amp; Built by Ariana Qistina &bull; 2026</p>
   </footer>
+
+  <!-- Light / Dark Mode Script -->
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    let currentTheme = localStorage.getItem("theme") || "light";
+
+    document.documentElement.setAttribute("data-theme", currentTheme);
+
+    function updateThemeButton() {
+      if (currentTheme === "dark") {
+        themeToggle.textContent = "☀️ Light Mode";
+      } else {
+        themeToggle.textContent = "🌙 Dark Mode";
+      }
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", function () {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      localStorage.setItem("theme", currentTheme);
+
+      updateThemeButton();
+    });
+  </script>
 </body>
 </html>

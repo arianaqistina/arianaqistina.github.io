@@ -1,7 +1,10 @@
 
+
 /* --- Variables & Reset --- */
 
 :root {
+  color-scheme: light;
+
   --bg-dark: #f7f4ec;
   --card-bg: #fffdf8;
   --card-border: #e5ded2;
@@ -13,9 +16,44 @@
   --accent-1: #a4775e;
   --accent-2: #76513f;
 
+  --soft-bg: #eee8de;
+  --soft-border: #dfd2c2;
+  --tag-bg: #f2ece3;
+  --badge-bg: #eee5da;
+  --badge-border: #dfcdbd;
+
+  --button-text: #fffdf8;
+
   --font-sans: "Times New Roman", Times, serif;
   --font-mono: "Times New Roman", Times, serif;
 }
+
+/* DARK MODE VARIABLES */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-dark: #111116;
+  --card-bg: #1b1b23;
+  --card-border: #34343f;
+  --card-hover: #252530;
+
+  --text-main: #f1eee9;
+  --text-muted: #b0aaa2;
+
+  --accent-1: #c49a7e;
+  --accent-2: #d5aa8b;
+
+  --soft-bg: #24232a;
+  --soft-border: #3c3940;
+  --tag-bg: #25242b;
+  --badge-bg: #29252a;
+  --badge-border: #50413a;
+
+  --button-text: #171318;
+}
+
+/* --- Reset --- */
 
 * {
   margin: 0;
@@ -31,6 +69,7 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* --- Background --- */
@@ -95,6 +134,26 @@ body {
   border-color: var(--accent-1);
 }
 
+/* --- Theme Toggle --- */
+
+.theme-toggle {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--card-hover);
+  border-color: var(--accent-1);
+}
+
 /* --- Layout Container --- */
 
 .container {
@@ -147,8 +206,8 @@ body {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   color: var(--accent-2);
-  background: #eee5da;
-  border: 1px solid #dfcdbd;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
   padding: 0.35rem 0.85rem;
   border-radius: 4px;
   margin-bottom: 1.5rem;
@@ -177,7 +236,7 @@ body {
 
 .btn-primary {
   background: var(--accent-2);
-  color: #fffdf8;
+  color: var(--button-text);
   font-weight: bold;
   padding: 0.85rem 1.75rem;
   border-radius: 5px;
@@ -187,7 +246,7 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: #60402f;
+  background: var(--accent-1);
 }
 
 .btn-secondary {
@@ -235,8 +294,8 @@ body {
 }
 
 .highlight-card {
-  background: #eee8de;
-  border-color: #dfd2c2;
+  background: var(--soft-bg);
+  border-color: var(--soft-border);
 }
 
 .highlight-card p {
@@ -253,7 +312,7 @@ body {
 .tag {
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  background: #f2ece3;
+  background: var(--tag-bg);
   border: 1px solid var(--card-border);
   padding: 0.4rem 0.85rem;
   border-radius: 4px;
@@ -328,7 +387,7 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #eee8de;
+  background: var(--soft-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -339,7 +398,7 @@ body {
 
 .project-card:hover .project-link {
   background: var(--accent-2);
-  color: #fffdf8;
+  color: var(--button-text);
 }
 
 .project-card h3 {
@@ -507,7 +566,7 @@ body {
 }
 
 .contact-box {
-  background: #eee8de;
+  background: var(--soft-bg);
   border: 1px solid var(--card-border);
   border-radius: 12px;
   padding: 4rem 2rem;
@@ -540,7 +599,6 @@ footer {
 /* --- Responsive Design --- */
 
 @media (max-width: 768px) {
-
   .bento-section,
   .projects-grid,
   .about-grid {

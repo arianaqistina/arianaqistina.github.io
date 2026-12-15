@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,6 +23,7 @@
       <a href="index.html">Home</a>
       <a href="index.html#projects">Projects</a>
       <a href="index.html#contact" class="btn-nav">Say Hello</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
     </nav>
   </header>
 
@@ -67,15 +69,15 @@
           <h3>Universiti Teknologi Malaysia (Bachelor in Computer Science (Data Engineering) with Honours)</h3>
           <p>First Year Student</p>
         </div>
-      </div>
-       <span class="project-category">MATRICULATION</span>
+
+        <div class="about-item">
+          <span class="project-category">MATRICULATION</span>
           <h3>Johore Matriculation College ( Physical Science )</h3>
-          
         </div>
-      </div>
-       <span class="project-category">SCHOOL</span>
+
+        <div class="about-item">
+          <span class="project-category">SCHOOL</span>
           <h3>Sekolah Menengah Kebangsaan Bandar Tun Hussein Onn 2</h3>
-          
         </div>
       </div>
     </section>
@@ -183,5 +185,34 @@
     <p>Designed &amp; Built by Ariana Qistina &bull; 2026</p>
   </footer>
 
+  <!-- Light / Dark Mode Script -->
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    let currentTheme = localStorage.getItem("theme") || "light";
+
+    document.documentElement.setAttribute("data-theme", currentTheme);
+
+    function updateThemeButton() {
+      if (currentTheme === "dark") {
+        themeToggle.textContent = "☀️ Light Mode";
+      } else {
+        themeToggle.textContent = "🌙 Dark Mode";
+      }
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", function () {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      localStorage.setItem("theme", currentTheme);
+
+      updateThemeButton();
+    });
+  </script>
+
 </body>
 </html>
+

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +19,7 @@
     <nav>
       <a href="about.html">About</a>
       <a href="index.html#projects" class="btn-nav">&larr; Back to Portfolio</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
     </nav>
   </header>
 
@@ -236,6 +238,34 @@
       document.querySelector('.bento-section').style.display = 'none';
       document.querySelector('.projects-section').style.display = 'none';
     }
+  </script>
+
+  <!-- Light / Dark Mode Script -->
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    let currentTheme = localStorage.getItem("theme") || "light";
+
+    document.documentElement.setAttribute("data-theme", currentTheme);
+
+    function updateThemeButton() {
+      if (currentTheme === "dark") {
+        themeToggle.textContent = "☀️ Light Mode";
+      } else {
+        themeToggle.textContent = "🌙 Dark Mode";
+      }
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", function () {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      localStorage.setItem("theme", currentTheme);
+
+      updateThemeButton();
+    });
   </script>
 </body>
 </html>
